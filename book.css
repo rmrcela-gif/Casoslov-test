@@ -1,0 +1,39 @@
+.book{font-family:sans-serif;line-height:1.35;margin:0 .4em}
+.book p{margin:.15em 0;hyphens:auto;-webkit-hyphens:auto}
+.book .Himan,.book .Redak,.book td p{hyphens:manual;-webkit-hyphens:manual}
+.book .r{color:#d00000}
+.book .sc{font-variant:small-caps}
+.book h1,.book h2,.book h3,.book h4,.book h5{text-align:center;font-weight:bold;margin:.9em 0 .4em;page-break-after:avoid;hyphens:none;-webkit-hyphens:none}
+.book h1{font-size:1.35em}
+.book h2{font-size:1.2em}
+.book h3{font-size:1.08em}
+.book h4{font-size:1em}
+.book h5{font-size:.95em}
+.book .Rubrika .r{font-size:.9em}
+.book .Himan{text-align:left}
+.book .Antifona{margin-top:.3em}
+.book table{border-collapse:collapse;width:100%;font-size:.8em;margin:.5em 0}
+.book td{border:1px solid #bbb;padding:.1em .25em;vertical-align:top}
+.book td p{margin:0;text-indent:0}
+.book td.qatd{text-align:right;border:none;padding:.3em 0;font-size:1.15em}
+.book td.qatd a{color:#d00000;text-decoration:none}
+.book a{color:inherit;text-decoration:underline}
+.book aside{font-size:.85em}
+.book .fn{margin-left:1.2em;text-indent:-1.2em}
+.book sup{font-size:.7em;line-height:0}
+.book .qatop{text-align:right;font-size:.95em;margin:.6em 0 0}
+.book .qatop a{color:#d00000;text-decoration:none}
+.book.qa h1{margin-top:.3em}
+.book.qa h2{font-size:1.1em;margin:.9em 0 .3em;text-align:left;border-bottom:1px solid #d00000}
+.book .qanote{font-size:.85em;color:#555}
+.book .qarow{margin:.25em 0;line-height:2.4}
+.book a.qab{display:inline-block;border:1px solid #d00000;border-radius:.35em;padding:.15em .5em;margin:.15em .2em .15em 0;text-decoration:none;color:#000;line-height:1.5}
+.book a.qah{font-weight:bold;background:#fbeaea}
+.book.up h1{font-size:1.3em;margin:.3em 0 .6em}
+.book.up h2{font-size:1.1em;margin:1em 0 .3em;text-align:left;color:#d00000}
+.book p.upp{text-indent:0;text-align:left;margin:.3em 0}
+.book .upl{margin:.3em 0 .3em 1.2em;padding:0}
+.book .upl li{margin:.25em 0}
+.book table.upt{border-collapse:collapse;width:100%;margin:.4em 0}
+.book table.upt th,.book table.upt td{border:1px solid #999;padding:.2em .35em;text-align:left;vertical-align:top}
+.book table.upt td.r{color:#d00000;font-weight:bold}
