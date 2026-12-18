@@ -425,16 +425,18 @@ async function buildHour(iso,h,sub){
   /* увод или Покана */
   const invKey='inv_'+iso;let invDone=store.get(invKey,null);
   const canInv=(h==='or'||h==='l');let withInv=false;
-  if(canInv){const ov=store.get('invov_'+iso+'_'+h,null);withInv=ov!=null?ov:(invDone==null||invDone===h);if(withInv)store.set(invKey,h);else if(invDone===h)store.set(invKey,null)}
-  if(canInv)add_(`<p class="hourctl"><button class="btn" data-inv="${iso}|${h}|${withInv?0:1}">${withInv?'Без Поканата (започни с „Боже, ела ми на помощ“)':'Започни с Поканата'}</button></p>`);
-  if(withInv){add_(LBL('Покана'));add_(nodesHtml(await slNodes(ASM.FIX.invit_vo)));
+  if(h==='or'){const ov=store.get('invov_'+iso+'_'+h,null);withInv=ov!=null?ov:(invDone==null||invDone===h);if(withInv)store.set(invKey,h);else if(invDone===h)store.set(invKey,null)}
+  if(h==='or')add_(`<p class="hourctl"><button class="btn" data-inv="${iso}|${h}|${withInv?0:1}">${withInv?'Без Поканата (започни с „Боже, ела ми на помощ“)':'Започни с Поканата'}</button></p>`);
+  const invBody=async()=>{
     const SI=sources(day,R,'inv');const ip=first(S.big?[SI.proper,SI.common]:[SI.saint,SI.proper,SI.season,SI.psalter],'psalmody');let antN=null;
     if(ip){const ns=ip.ants?await Promise.all(ip.ants.map(async([f,i])=>(await nodesOf(f))[i].cloneNode(true))):await slNodes(ip.sl);antN=ns.find(n=>antInfo(n))}
     if(!antN){const m=day.getUTCMonth(),x=day.getUTCDate();const k=R.season==='advent'?(m===11&&x===24?'inv_adv24':m===11&&x>=17?'inv_adv17':'inv_adv'):R.season==='christmas'?(day>=LC.year(R.ly,o).epi?'inv_epi':'inv_xmas'):null;
       if(k){const ns=await slNodes(ASM.FIX[k]);antN=ns[0]}}
     const antHtml=antN?P(R_('Ант. ')+txt(antN).replace(/^(\d )?Ант\.\s*/,''),'Antifona'):'';
-    add_(antHtml);{const ips0=store.get('invps','94');const ips=['94','99','66','23'].includes(ips0)?ips0:'94';add_(`<p class="hourctl">${[['94','Пс. 94'],['99','Пс. 99'],['66','Пс. 66'],['23','Пс. 23']].map(([k,t])=>`<button class="btn${k===ips?' on':''}" data-invps="${iso}|${h}|${k}">${t}</button>`).join('')}</p>`);if(ips==='94'||!ASM.FIX['ps'+ips]){add_(nodesHtml(await slNodes(ASM.FIX.ps94)))}else{add_(nodesHtml(await slNodes(ASM.FIX['ps'+ips])));const dx=await slNodes([['c0073',49,53]]);add_(nodesHtml(dx.map(n=>{const c=n.cloneNode(true);c.innerHTML=c.innerHTML.replace(/\s*\(Ант\.\)/,'');return c})))}}add_(antHtml)}
-  else{let op=nodesHtml(await slNodes(ASM.FIX.opening));if(lent)op=op.replace(/\s*Алилуя\./,'');add_(op)}
+    add_(antHtml);{const ips0=store.get('invps','94');const ips=['94','99','66','23'].includes(ips0)?ips0:'94';add_(`<p class="hourctl">${[['94','Пс. 94'],['99','Пс. 99'],['66','Пс. 66'],['23','Пс. 23']].map(([k,t])=>`<button class="btn${k===ips?' on':''}" data-invps="${iso}|${h}|${k}">${t}</button>`).join('')}</p>`);if(ips==='94'||!ASM.FIX['ps'+ips]){add_(nodesHtml(await slNodes(ASM.FIX.ps94)))}else{add_(nodesHtml(await slNodes(ASM.FIX['ps'+ips])));const dx=await slNodes([['c0073',49,53]]);add_(nodesHtml(dx.map(n=>{const c=n.cloneNode(true);c.innerHTML=c.innerHTML.replace(/\s*\(Ант\.\)/,'');return c})))}}add_(antHtml)};
+  if(withInv){add_(LBL('Покана'));add_(nodesHtml(await slNodes(ASM.FIX.invit_vo)));await invBody()}
+  else{let op=nodesHtml(await slNodes(ASM.FIX.opening));if(lent)op=op.replace(/\s*Алилуя\./,'');add_(op);
+    if(canInv){add_(P(R_('Този увод се пропуска, когато Службата започва с Поканителния псалм.')));add_(P(R_('Ако Поканителният псалм не е бил казан по-рано, тук може да се каже:')));await invBody()}}
   /* химн */
   const hymnKeys=S.big?[S.proper,S.common,S.season]:S.memo?[S.saint,S.proper,S.season,S.common,S.psalter]:[S.proper,S.alt,S.season,S.psalter];
   const hr0=new Date().getHours();if(hh==='m')sub=sub||(hr0<11?'T':hr0<14?'S':'N');
